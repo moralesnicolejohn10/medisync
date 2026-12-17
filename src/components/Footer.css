@@ -1,0 +1,71 @@
+.app-shell.public-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.public-layout .app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.public-layout .app-content > main {
+  flex: 1;
+}
+
+.footer {
+  width: 100%;
+  min-width: 0;
+  margin-top: auto;
+  background-color: #1b6b93;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.footer-inner {
+  width: min(100%, 1200px);
+  min-height: 88px;
+  margin: 0 auto;
+  padding: 18px clamp(16px, 4vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-brand {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.footer-brand strong {
+  font-size: 16px;
+}
+
+.footer-brand span,
+.footer-copy {
+  margin: 0;
+  color: #e5f1f6;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.footer-copy {
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .footer-inner {
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 16px;
+  }
+
+  .footer-copy {
+    text-align: left;
+  }
+}

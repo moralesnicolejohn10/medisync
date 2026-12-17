@@ -1,0 +1,126 @@
+
+.navbar {
+  width: 100%;
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #dce8e3;
+  box-shadow: 0 4px 18px rgba(23, 59, 73, 0.08);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 88px;
+  padding: 5px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo img {
+  display: block;
+  width: 80px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a,
+.nav-auth-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0 12px;
+  text-decoration: none;
+  color: #222222;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.nav-links a:hover,
+.nav-auth-link:hover {
+  color: #1b6b93;
+  background: #edf7f1;
+  transform: translateY(-1px);
+}
+
+.nav-links a.active {
+  background: #36ae7c;
+  color: #ffffff;
+}
+
+.nav-auth-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.navbar-feedback {
+  margin: 0;
+  padding: 8px 20px;
+  background: #fff4f2;
+  color: #8f1d14;
+  font-size: 13px;
+  text-align: center;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #1b6b93;
+}
+
+/* Mobile and tablet screens */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 10px 18px;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 88px;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a,
+  .nav-auth-link {
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+  }
+}
+
+
+.navbar-container,
+.nav-links {
+  border: none !important;
+  box-shadow: none !important;
+}

@@ -1,7 +1,8 @@
+
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { supabase } from "../lib/supabase";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { apiRequest } from "../lib/api";
+import "./profile.css";
 
 function Profile() {
   const [profile, setProfile] = useState({
@@ -18,49 +19,46 @@ function Profile() {
 
   const navigate = useNavigate();
 
-  async function handleLogout() {
-  const { error } = await supabase.auth.signOut();
-
-  if (error) {
-    setMessage("Logout failed: " + error.message);
-    return;
-  }
-
-  navigate("/login");
-}
-
   useEffect(() => {
     async function loadProfile() {
-      const { data: authData, error: authError } =
-        await supabase.auth.getUser();
+      try {
+        const { user, access } = await apiRequest("/auth/session");
+        if (!user) {
+          navigate("/login");
+          return;
+        }
 
-      if (authError || !authData.user) {
-        navigate("/login");
-        return;
-      }
+        if (access?.role === "staff") {
+          navigate("/staff-dashboard", { replace: true });
+          return;
+        }
+        if (access?.role === "admin") {
+          navigate("/admin-dashboard", { replace: true });
+          return;
+        }
 
-      const user = authData.user;
-
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("full_name, phone, birth_date, address")
-        .eq("id", user.id)
-        .single();
-
-      if (error) {
-        setMessage("Could not load profile: " + error.message);
-      } else {
+        const { profile: data, email } = await apiRequest("/profile");
         setProfile({
           full_name: data.full_name || "",
-          email: user.email || "",
+          email: email || "",
           phone: data.phone || "",
           birth_date: data.birth_date || "",
           address: data.address || "",
         });
         setMessage("");
+      } catch (error) {
+        if (error.status === 401) {
+          navigate("/login");
+          return;
+        }
+        setMessage(
+          error instanceof Error
+            ? `Could not load profile: ${error.message}`
+            : "Could not load your profile."
+        );
+      } finally {
+        setLoading(false);
       }
-
-      setLoading(false);
     }
 
     loadProfile();
@@ -78,128 +76,139 @@ function Profile() {
   async function handleSave(event) {
     event.preventDefault();
     setMessage("Saving...");
-    
-    const { data: authData, error: authError } =
-      await supabase.auth.getUser();
 
-    if (authError || !authData.user) {
-      setMessage("Please log in again.");
-      navigate("/login");
-      return;
+    try {
+      await apiRequest("/profile", {
+        method: "PATCH",
+        body: {
+          full_name: profile.full_name,
+          phone: profile.phone,
+          birth_date: profile.birth_date,
+          address: profile.address,
+        },
+      });
+      setIsEditing(false);
+      setMessage("Profile updated successfully!");
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? `Save failed: ${error.message}`
+          : "Save failed. Please try again."
+      );
+      if (error.status === 401) {
+        navigate("/login");
+      }
     }
-
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        full_name: profile.full_name,
-        phone: profile.phone || null,
-        birth_date: profile.birth_date || null,
-        address: profile.address || null,
-      })
-      .eq("id", authData.user.id);
-
-    if (error) {
-      setMessage("Save failed: " + error.message);
-      return;
-    }
-
-    setIsEditing(false);
-    setMessage("Profile updated successfully!");
   }
 
   if (loading) {
-    return <p>{message}</p>;
+    return (
+      <div className="profile-page">
+        <div className="profile-box">
+          <p>{message}</p>
+        </div>
+      </div>
+    );
   }
 
   return (
     <div className="profile-page">
-      <h1>Patient Profile</h1>
+      <div className="profile-box">
 
-      <button type="button" onClick={handleLogout}>
-  Logout
-</button>
+        <div className="profile-header">
+          <h1>Patient Profile</h1>
+          <p>Manage your personal information</p>
+        </div>
 
-      <form onSubmit={handleSave}>
-        <label>Full Name</label>
-        <input
-          type="text"
-          name="full_name"
-          value={profile.full_name}
-          onChange={handleChange}
-          disabled={!isEditing}
-          required
-        />
 
-        <br /><br />
+        <form onSubmit={handleSave}>
 
-        <label>Email</label>
-        <input
-          type="email"
-          value={profile.email}
-          readOnly
-        />
+          <h2>Personal Information</h2>
 
-        <br /><br />
+          <label>Full Name</label>
+          <input
+            type="text"
+            name="full_name"
+            value={profile.full_name}
+            onChange={handleChange}
+            disabled={!isEditing}
+            required
+          />
 
-        <h2>Additional Information</h2>
+          <label>Email Address</label>
+          <input
+            type="email"
+            value={profile.email}
+            readOnly
+          />
 
-        <label>Phone Number</label>
-        <input
-          type="tel"
-          name="phone"
-          value={profile.phone}
-          onChange={handleChange}
-          disabled={!isEditing}
-        />
+          <h2 className="additional-heading">
+            Additional Information
+          </h2>
 
-        <br /><br />
+          <label>Phone Number</label>
+          <input
+            type="tel"
+            name="phone"
+            value={profile.phone}
+            onChange={handleChange}
+            disabled={!isEditing}
+          />
 
-        <label>Birth Date</label>
-        <input
-          type="date"
-          name="birth_date"
-          value={profile.birth_date}
-          onChange={handleChange}
-          disabled={!isEditing}
-        />
+          <label>Birth Date</label>
+          <input
+            type="date"
+            name="birth_date"
+            value={profile.birth_date}
+            onChange={handleChange}
+            disabled={!isEditing}
+          />
 
-        <br /><br />
+          <label>Address</label>
+          <input
+            type="text"
+            name="address"
+            value={profile.address}
+            onChange={handleChange}
+            disabled={!isEditing}
+          />
 
-        <label>Address</label>
-        <input
-          type="text"
-          name="address"
-          value={profile.address}
-          onChange={handleChange}
-          disabled={!isEditing}
-        />
+          {!isEditing ? (
+  <button
+    type="button"
+    className="profile-button"
+    onClick={() => setIsEditing(true)}
+  >
+    Edit Profile
+  </button>
+) : (
+  <div className="profile-actions">
+    <button type="submit" className="profile-button">
+      Save Changes
+    </button>
 
-        <br /><br />
+    <button
+      type="button"
+      className="cancel-button"
+      onClick={() => setIsEditing(false)}
+    >
+      Cancel
+    </button>
+  </div>
+)}
 
-        {!isEditing ? (
-          <button
-            type="button"
-            onClick={() => setIsEditing(true)}
-          >
-            Edit Profile
-          </button>
-        ) : (
-          <>
-            <button type="submit">Save Changes</button>{" "}
-            <button
-              type="button"
-              onClick={() => setIsEditing(false)}
-            >
-              Cancel
-            </button>
-          </>
+        </form>
+
+        {message && (
+          <p className="profile-message">{message}</p>
         )}
-      </form>
 
-      <p>{message}</p>
-      <Link to="/">Back to Home</Link>
+        <Link to="/home" className="profile-home-link">
+          Back to Home
+        </Link>
+
+      </div>
     </div>
-    
   );
 }
 

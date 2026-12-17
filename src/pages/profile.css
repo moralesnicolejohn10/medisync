@@ -1,0 +1,150 @@
+
+.profile-page {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  background-color: #f3f7f9;
+  color: #1e293b;
+}
+
+.profile-box {
+  width: 100%;
+  max-width: 850px;
+  padding: 35px;
+  background-color: #fff;
+  border: 1px solid #dbe5ea;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(40, 78, 95, 0.1);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.profile-header {
+  margin-bottom: 20px;
+}
+
+.profile-header h1 {
+  margin-bottom: 8px;
+  font-size: 28px;
+  color: var(--brand-blue);
+}
+
+.profile-header p {
+  color: #555;
+  font-size: 14px;
+}
+
+.profile-box h2 {
+  text-align: left;
+  font-size: 19px;
+  margin: 25px 0 15px;
+  color: #173b49;
+}
+
+.profile-box label {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 15px 0 8px;
+}
+
+.profile-box input {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #b7c7d1;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #fff;
+  color: #1e293b;
+}
+
+.profile-box input:disabled,
+.profile-box input:read-only {
+  background-color: #f3f7f9;
+  color: #526277;
+}
+
+.profile-box input:focus {
+  border-color: var(--brand-blue);
+  outline: 2px solid rgba(27, 107, 147, 0.2);
+}
+
+.additional-heading {
+  border-top: 1px solid #dbe5ea;
+  padding-top: 20px;
+}
+
+.profile-button,
+.cancel-button {
+  padding: 11px 20px;
+  border: 1px solid var(--brand-blue);
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--brand-blue);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.profile-button {
+  width: 100%;
+  margin-top: 25px;
+  background-color: var(--brand-blue);
+  color: #fff;
+}
+
+.cancel-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.cancel-button:hover {
+  background-color: #eaf6ef;
+}
+
+.profile-button:hover {
+  filter: brightness(0.9);
+}
+
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-message {
+  margin-top: 18px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.profile-home-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--brand-blue);
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.profile-home-link:hover {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-green);
+}
+
+@media (max-width: 480px) {
+  .profile-box {
+    padding: 25px 20px;
+  }
+
+  .profile-header h1 {
+    font-size: 24px;
+  }
+
+}

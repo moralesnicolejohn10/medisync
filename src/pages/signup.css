@@ -1,0 +1,220 @@
+
+.signup-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  background:
+    linear-gradient(rgba(8, 31, 45, 0.58), rgba(8, 31, 45, 0.58)),
+    url("/hospital-background.jpg") center / cover no-repeat;
+}
+
+.signup-box {
+  width: 100%;
+  max-width: 460px;
+  padding: 38px;
+  background-color: #ffffff;
+  border: 1px solid #dbe7ed;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(40, 78, 95, 0.12);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.signup-box h1 {
+  color: var(--brand-blue);
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 32px;
+}
+
+.signup-subtitle {
+  color: #5c6b78;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.signup-field {
+  margin-top: 18px;
+}
+
+.signup-label {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 0 0 8px;
+  color: #273b47;
+}
+
+.signup-box input,
+.signup-box select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 2px solid #b7c7d1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.signup-box input:focus,
+.signup-box select:focus {
+  border-color: var(--brand-blue);
+}
+
+.signup-box input[aria-invalid="true"] {
+  border-color: #b42318;
+  background: #fffafa;
+}
+
+.password-control {
+  position: relative;
+}
+
+.password-control input {
+  padding-right: 68px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  min-height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: #edf3f6;
+  color: var(--brand-blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.field-help,
+.field-error {
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.field-help {
+  color: #64748b;
+}
+
+.password-checklist {
+  display: grid;
+  gap: 5px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #596b75;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.password-checklist li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.password-requirement-status {
+  display: inline-flex;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.password-requirement-status.met {
+  background: #e7f6eb;
+  color: #23713b;
+}
+
+.password-requirement-status.unmet {
+  background: #fff0ee;
+  color: #a61b12;
+}
+
+.field-error {
+  color: #a61b12;
+}
+
+.signup-submit {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px;
+  margin-top: 22px;
+  border: 2px solid var(--brand-blue);
+  border-radius: 8px;
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.signup-submit:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.signup-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.signup-message {
+  margin: 16px 0 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.signup-message.error {
+  border: 1px solid #f1c0b9;
+  background: #fff4f2;
+  color: #8f1d14;
+}
+
+.signup-message.success {
+  border: 1px solid #a8d5b5;
+  background: #effaf2;
+  color: #236832;
+}
+
+.signup-login-text {
+  margin: 24px 0 0;
+  font-size: 14px;
+  text-align: center;
+  color: #555;
+}
+
+.signup-login-text a {
+  color: var(--brand-blue);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .signup-page {
+    align-items: flex-start;
+    padding: 16px 12px;
+  }
+
+  .signup-box {
+    padding: 28px 18px;
+  }
+}

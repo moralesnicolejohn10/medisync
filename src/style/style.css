@@ -1,90 +1,218 @@
+:root {
+  --brand-green: #36ae7c;
+  --brand-blue: #1b6b93;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background-color: #f4f8fb;
+  color: #1e293b;
 }
 
-/* Navigation */
-
-.nav-links {
-  background-color: white;
-  padding: 15px 40px;
-  border-bottom: 1px solid #ddd;
+* {
+  box-sizing: border-box;
 }
 
-.box {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.box img {
-  width: 50px;
-  height: 50px;
-}
-
-.box a {
-  text-decoration: none;
-  color: #333;
-  font-weight: bold;
-}
-
-.box a:hover {
-  color: #1677a3;
+:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 3px;
 }
 
 /* Home */
 
 .home-container {
-  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 88px);
+  max-width: none;
+  margin: 0 auto;
+  padding: 56px max(24px, calc((100vw - 1200px) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-
-  min-height: 80vh;
-  padding: 40px;
-  gap: 50px;
+  background:
+    linear-gradient(90deg, rgba(10, 32, 48, 0.64), rgba(10, 32, 48, 0.28)),
+    url("/hospital-background-hd.jpg") center / cover no-repeat;
 }
 
-.home-image img {
-  width: 450px;
-  max-width: 100%;
-  border-radius: 15px;
+.home-content {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
-.search {
-  max-width: 500px;
+.home-eyebrow {
+  margin: 0 0 10px;
+  color: var(--brand-green);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.search h1 {
-  color: #1677a3;
-  font-size: 40px;
+.home-content h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
-.search p {
-  color: #555;
+.home-intro {
+  max-width: 580px;
+  margin: 20px 0 28px;
+  color: rgba(255, 255, 255, 0.92);
   font-size: 18px;
+  line-height: 1.65;
 }
 
-.search input {
-  padding: 12px;
-  width: 250px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+.specialty-search label {
+  display: block;
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-weight: 700;
 }
 
-.search button {
-  padding: 12px 20px;
-  margin-left: 5px;
+.search-controls {
+  display: flex;
+  gap: 10px;
+}
 
-  border: none;
-  border-radius: 5px;
+.search-controls input {
+  min-width: 0;
+  flex: 1;
+  height: 52px;
+  padding: 0 16px;
+  border: 2px solid #b8c7d1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 16px;
+}
 
-  background-color: #1677a3;
-  color: white;
+.search-controls input::placeholder {
+  color: #718096;
+}
 
+.search-controls input:focus {
+  border-color: var(--brand-green);
+}
+
+.search-controls button,
+.primary-action,
+.secondary-action {
+  min-height: 52px;
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.search button:hover {
-  background-color: #105b7d;
+.search-controls button {
+  border: 2px solid var(--brand-blue);
+  padding: 0 20px;
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
+.search-controls button:hover,
+.primary-action:hover {
+  filter: brightness(0.9);
+}
+
+.search-status {
+  min-height: 22px;
+  margin: 7px 0 0;
+  color: #7c2d12;
+  font-size: 14px;
+}
+
+.popular-specialties {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.specialty-chip {
+  min-height: 36px;
+  border: 1px solid var(--brand-green);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #ffffff;
+  color: var(--brand-blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.specialty-chip:hover {
+  border-color: var(--brand-green);
+  background: #eaf6ef;
+}
+
+.home-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.primary-action,
+.secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.primary-action {
+  border: 2px solid var(--brand-blue);
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
+.secondary-action {
+  border: 2px solid var(--brand-green);
+  background: #ffffff;
+  color: var(--brand-blue);
+}
+
+.secondary-action:hover {
+  background: #eaf6ef;
+}
+
+@media (max-width: 900px) {
+  .home-container {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-container {
+    min-height: auto;
+    padding: 36px 16px;
+  }
+
+  .home-content h1 {
+    font-size: 38px;
+  }
+
+  .home-intro {
+    font-size: 16px;
+  }
+
+  .search-controls,
+  .home-actions {
+    flex-direction: column;
+  }
+
+  .search-controls button,
+  .primary-action,
+  .secondary-action {
+    width: 100%;
+  }
+
 }
